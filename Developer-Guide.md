@@ -40,13 +40,13 @@ This is essentially a JSON file will all project settings, which can be modified
 To open the editor, type `ScriptEditor`.
 Then open the project with `File > Open Project`.
 
-![Open FoFin.rhproj](/gitbook/.gitbook/assets/Rhino_open-rhproj.png)
+![Open FoFin.rhproj](https://github.com/BlockResearchGroup/compas-FoFin/blob/main/gitbook/.gitbook/assets/Rhino_open-rhproj.png)
 
 You can add new commands, embed libraries, or add shared resources.
 Whenever you make a changes, the project has to be rebuilt,
 and you have to restart Rhino before the changes have any effect.
 
-![Build FoFin.rhproj](gitbook/.gitbook/assets/Rhino_build-rhproj.png)
+![Build FoFin.rhproj](https://github.com/BlockResearchGroup/compas-FoFin/blob/main/gitbook/.gitbook/assets/Rhino_build-rhproj.png)
 
 ## Modify Commands
 
@@ -54,7 +54,7 @@ The items listed under `Commands` in the project browser are command names
 and provide only "views" of the corresponding source code.
 This view cannot be modifed.
 
-![View Command](gitbook/.gitbook/assets/Rhino_view-command.png)
+![View Command](https://github.com/BlockResearchGroup/compas-FoFin/blob/main/gitbook/.gitbook/assets/Rhino_view-command.png)
 
 To modify a command, you need to open the actual corresponding script.
 Note that the command name is not necessarily the same as the script name.
@@ -62,6 +62,6 @@ Note that the command name is not necessarily the same as the script name.
 My personal preference is to work on the scripts in VS Code,
 and to use the Rhino Script Editor to update the plugin project.
 
-![Edit Command](gitbook/.gitbook/assets/VSCode_edit-command.png)
+![Edit Command](https://github.com/BlockResearchGroup/compas-FoFin/blob/main/gitbook/.gitbook/assets/VSCode_edit-command.png)
 
 ## Build RUI

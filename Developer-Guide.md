@@ -40,7 +40,7 @@ This is essentially a JSON file will all project settings, which can be modified
 To open the editor, type `ScriptEditor`.
 Then open the project with `File > Open Project`.
 
-![Open FoFin.rhproj](gitbook/.gitbook/assets/Rhino_open-rhproj.png)
+![Open FoFin.rhproj](/gitbook/.gitbook/assets/Rhino_open-rhproj.png)
 
 You can add new commands, embed libraries, or add shared resources.
 Whenever you make a changes, the project has to be rebuilt,

@@ -1,3 +1,5 @@
+# Getting Started
+
 This guide contains instructions to help you get started with contributing to the public implementation of COMPAS FormFinder
 or to create custom functionality for your own personal setup.
 

@@ -20,10 +20,10 @@ The repo contains the following directories
 * `data` -- sample data for testing.
 * `gitbook` -- source code for the documentation gitbook.
 * `plugin` -- command scripts and project definition
-* `resources` -- illustrator files, ...
-* `src` -- source code of `compas_fofin`, the package with COMPAS FormFinder functionality specific to the Rhino 8 plugin
+* `resources` -- general package resources such as illustrator files
+* `src` -- source code of `compas_fofin`
 
-The functionality of `compas_fofin` is not meaningful outside the context of this plugin in Rhino 8.
+Note that the functionality of `compas_fofin` is not meaningful outside the context of this plugin in Rhino 8.
 It is therefore not released on PyPI, and it is not listed as one of the requirements in `requirements.txt`.
 It is included as a plugin "Library" and can be used in all command scripts without explicit installation.
 

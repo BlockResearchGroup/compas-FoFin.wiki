@@ -1,22 +1,35 @@
 # Developer Guide
 
-This guide contains instructions to help you get started with contributing to the public implementation of COMPAS FormFinder
-or to create custom functionality for your own personal setup.
+This guide contains instructions to help you get started with the development of COMPAS FormFinder.
 
 ## Requirements
 
 * Rhino 8
 * VS Code (or similar, optional)
 
-## Preparation
+## Dev Repo
 
-As a first step, clone the development repo onto your computer.
+Clone the development repo onto your computer.
 
 ```bash
 git clone https://github.com/BlockResearchGroup/compas-FoFin.git
 ```
 
-Then create a development environment, and install all "dev" requirements.
+The repo contains the following directories
+
+* `data` -- sample data for testing.
+* `gitbook` -- source code for the documentation gitbook.
+* `plugin` -- command scripts and project definition
+* `resources` -- illustrator files, ...
+* `src` -- source code of `compas_fofin`, the package with COMPAS FormFinder functionality specific to the Rhino 8 plugin
+
+The functionality of `compas_fofin` is not meaningful outside the context of this plugin in Rhino 8.
+It is therefore not released on PyPI, and it is not listed as one of the requirements in `requirements.txt`.
+It is included as a plugin "Library" and can be used in all command scripts without explicit installation.
+
+## Dev Environment
+
+Create a development environment, and install all "dev" requirements.
 
 ```bash
 conda create -n formfinder-dev python=3.9 -y
@@ -24,6 +37,12 @@ conda activate formfinder-dev
 cd compas-FoFin
 python -m pip install -e ".[dev]"
 ```
+
+> [!WARNING]
+> This environment is independent of Rhino.
+> It doe not replace the steps described in the next section.
+> It is useful for working in parallel in VS Code,
+> and for making "editable installs" as described later.
 
 ## Rhino Setup
 
@@ -56,10 +75,11 @@ cd path/to/compas_fd
 > Here it is `gfBIV8IL` resulting in `formfinder-gfBIV8IL` instead of just `formfinder`.
 > This suffix might be different on your machine...
 
-## Plugin Project
+## Project Definition
 
 The plugin project is defined in `plugin/FoFin.rhproj`.
-This is essentially a JSON file will all project settings, which can be modified in Rhino Script Editor.
+This is a JSON file with a special extension (`.rhproj`) containing all project settings.
+The contents of the file can be modified using Rhino Script Editor.
 
 To open the editor, type `ScriptEditor`.
 Then open the project with `File > Open Project`.
@@ -67,25 +87,64 @@ Then open the project with `File > Open Project`.
 ![Open FoFin.rhproj](assets/Rhino_open-rhproj.png)
 
 You can add new commands, embed libraries, or add shared resources.
-Whenever you make a changes, the project has to be rebuilt,
-and you have to restart Rhino before the changes have any effect.
+Whenever you make changes, the project has to be rebuilt,
+and you have to restart Rhino before the changes have effect.
 
 ![Build FoFin.rhproj](assets/Rhino_build-rhproj.png)
 
-## Modify Commands
+Detailed information about Rhino Plugin Projects can be found here:
+
+* <https://developer.rhino3d.com/guides/scripting/projects-create>
+
+## Commands
 
 The items listed under `Commands` in the project browser are command names
 and provide only "views" of the corresponding source code.
-This view cannot be modifed.
+These views cannot be modifed directly.
 
 ![View Command](assets/Rhino_view-command.png)
 
 To modify a command, you need to open the actual corresponding script.
 Note that the command name is not necessarily the same as the script name.
+For example, `FF_clear` is a command name, and `FF_scene_clear.py` is the corresponding script.
 
 My personal preference is to work on the scripts in VS Code,
 and to use the Rhino Script Editor to update the plugin project.
 
 ![Edit Command](assets/VSCode_edit-command.png)
 
-## Build RUI
+Just FYI, the command and the script are linked through an entry in `FoFin.rhproj`.
+
+```json
+{
+    "id": "0ab34e86-7959-481c-a175-ad8cdf4dc1a3",
+    "language": {
+    "id": "*.*.python",
+    "version": "3.*.*"
+    },
+    "title": "FF_clear",
+    "uri": "FF_scene_clear.py",
+    "image": {
+    "light": {
+        "type": "svg",
+        "data": "..."
+    },
+    "rendered": {
+        "light": {
+        "bytes": "...",
+        "width": 24,
+        "height": 24
+        },
+        "dark": {
+        "bytes": "...",
+        "width": 24,
+        "height": 24
+        }
+    }
+    }
+}
+```
+
+## Toolbar and User Interface
+
+*Coming soon...*

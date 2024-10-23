@@ -67,7 +67,7 @@ Note that you can manually overwrite the command requirements with editable inst
 ```bash
 cd path/to/compas_fd
 ~/.rhinocode/py39-rh8/python3.9 -m pip install --upgrade pip
-~/.rhinocode/py39-rh8/python3.9 -m pip install -e ".[dev]" --target ~/.rhinocode/py39-rh8/site-envs/formfinder-gfBIV8IL
+~/.rhinocode/py39-rh8/python3.9 -m pip install -e ".[dev]" --target ~/.rhinocode/py39-rh8/site-envs/formfinder-gfBIV8IL --upgrade --no-deps
 ```
 
 > [!NOTE]
